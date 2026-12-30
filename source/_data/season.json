@@ -2,12 +2,12 @@
   "mode": "auto",
   "seasons": {
     "xuan": {
-      "from": "01-16",
+      "from": "01-01",
       "fx": "petals",
       "hero": ""
     },
     "ha": {
-      "from": "05-01",
+      "from": "04-01",
       "fx": "none",
       "hero": ""
     },
