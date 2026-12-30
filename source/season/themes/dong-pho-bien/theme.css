@@ -1,7 +1,7 @@
 /* Đông phố biển. Loaded after the blog's css/season.css; "@/" is this folder. */
 :root[data-season] {
-  --s-ink: #1b2a41; --s-btn: #f2c879; --s-btn-text: #1b2a41; --s-soft: #dfe7f1; --s-accent: #f2c879;
-  --s-page: #f4f7fb; --s-hero: url("https://www.tripsavvy.com/thmb/nnfsL7Nznn5gfvobRqQq6oL1Vnc=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/GettyImages-1275344927-4f31a1c689564e3095aace04c33f889b.jpg");
+  --s-ink: #1b2a41; --s-btn: #f2c879; --s-btn-text: #1b2a41; --s-soft: #a6bfdb; --s-accent: #f2c879;
+  --s-page: #bcd1e8; /* deep enough for white snow to show */ --s-hero: url("https://www.tripsavvy.com/thmb/nnfsL7Nznn5gfvobRqQq6oL1Vnc=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/GettyImages-1275344927-4f31a1c689564e3095aace04c33f889b.jpg");
 }
 [data-season] {
   --s-nav: #1b2a41; --s-edge: url(/season/themes/dong-pho-bien/edge.svg); --f-card: url(/season/themes/dong-pho-bien/card.svg); --f-ring: url(/season/themes/dong-pho-bien/ring.svg); --f-btn: url(/season/themes/dong-pho-bien/btn.svg); --f-btn-on: url(/season/themes/dong-pho-bien/btn-on.svg);
@@ -11,7 +11,7 @@
   --cat-sea: url(/season/themes/dong-pho-bien/cat-sea.svg); --cat-peek: url(/season/themes/dong-pho-bien/cat-peek.svg); --paw: url(/season/themes/dong-pho-bien/paw.svg);
   --cat-x: 36%; --cat-y: 58%;
 }
-:root[data-season]:not([data-theme="dark"]) { --primary-color: #a3262f; }
+:root[data-season]:not([data-theme="dark"]) { --primary-color: #8f1d27; --grey-5: #3d4a5c; --grey-6: #3d4a5c; --s-mute: #36435a; }
 [data-season] #waves { background-size: cover; }
 [data-season] #nav .menu > .item:not(.title) > a, [data-season] .index.wrap .btn { padding: 0 1.375rem 0 1.875rem; }
 [data-season] #nav, [data-season] #nav.show { background: var(--s-nav); color: #fff; box-shadow: none; }
