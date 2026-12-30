@@ -1,0 +1,41 @@
+{
+  "enabled": true,
+  "seasons": [
+    {
+      "id": "tet",
+      "name": "Tết",
+      "effect": "blossom",
+      "accent": "#d6336c",
+      "from": "2027-01-25",
+      "to": "2027-02-20",
+      "density": "medium"
+    },
+    {
+      "id": "he",
+      "name": "Hè",
+      "effect": "summer",
+      "accent": "#0b7285",
+      "from": "2027-06-01",
+      "to": "2027-08-31",
+      "density": "medium"
+    },
+    {
+      "id": "trung-thu",
+      "name": "Trung thu",
+      "effect": "lantern",
+      "accent": "#d9480f",
+      "from": "2027-09-08",
+      "to": "2027-09-16",
+      "density": "medium"
+    },
+    {
+      "id": "giang-sinh",
+      "name": "Giáng sinh",
+      "effect": "snow",
+      "accent": "#c92a2a",
+      "from": "2027-12-01",
+      "to": "2027-12-31",
+      "density": "medium"
+    }
+  ]
+}
