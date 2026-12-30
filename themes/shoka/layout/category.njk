@@ -7,7 +7,7 @@
 {% endblock %}
 
 {% block content %}
-  <div class="collapse wrap">
+  <div class="collapse wrap board">
     {%- set prev = _category_prev(page.category) %}
     <h2 class="item header">
       <a href="{{ url_for(config.category_dir) }}">{{ __('title.all') }}</a>

@@ -26,7 +26,8 @@
 [data-season] .segments.posts > .item:nth-child(n) .info { align-items: center; text-align: center; padding-bottom: .25rem; }
 [data-season] .index.wrap .segments .btn { align-self: center; }
 [data-season] .segments.sticky > .item:first-child .cover { border-radius: 50% 50% .25rem .25rem / 38% 38% .25rem .25rem; }
-[data-season] .segments.sticky { background: linear-gradient(var(--card-bg) 0 0) 50% 50% / calc(100% - 3rem) 100% no-repeat, linear-gradient(var(--card-bg) 0 0) 50% 50% / 100% calc(100% - 3rem) no-repeat; }
+[data-season] .segments.sticky, [data-season] .board { background: linear-gradient(var(--card-bg) 0 0) 50% 50% / calc(100% - 3rem) 100% no-repeat, linear-gradient(var(--card-bg) 0 0) 50% 50% / 100% calc(100% - 3rem) no-repeat; }
+[data-season] #sidebar .panel:is(.contents, .related).active { background: linear-gradient(var(--card-bg) 0 0) 50% 50% / calc(100% - 2rem) 100% no-repeat border-box, linear-gradient(var(--card-bg) 0 0) 50% 50% / 100% calc(100% - 2rem) no-repeat border-box; }
 [data-season] .cats .item, [data-season] .cats .item::before { border-radius: .75rem; }
 :root[data-theme="dark"][data-season] {
   --s-page: #231820; --card-bg: #31222b; --s-soft: #4a323e; --s-ink: #f5e6e8; --card-link: #f7a3bb; --s-mute: #c9b0b6; --s-nav: #2b1d26; --s-plaque: #31222b;

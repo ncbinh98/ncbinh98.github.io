@@ -24,12 +24,12 @@
 
 {% block content %}
 {%- if page.type === 'categories' %}
-  <div class="collapse wrap">
+  <div class="collapse wrap board">
     <h2 class="item title"><a href="{{ url_for(site.path) }}">{{ __('menu.home') }}</a> <small>/</small> {{ _p('counter.categories', site.categories.length) }}</h2>
     {{ _list_categories(3) }}
   </div>
 {%- elif page.type === 'tags' %}
-  <div class="collapse wrap">
+  <div class="collapse wrap board">
       <h2 class="item title"><a href="{{ url_for(site.path) }}">{{ __('menu.home') }}</a> <small>/</small> {{ _p('counter.tag_cloud', site.tags.length) }}</h2>
       <div class="tag cloud">
         {{ tagcloud({
@@ -43,11 +43,11 @@
       </div>
   </div>
 {%- elif page.type === '404' %}
-  <div class="page wrap">
+  <div class="page wrap board">
     <div class="notfound">{{ __('title.not_found') }}</div>
   </div>
 {%- else %}
-  <div class="page wrap">
+  <div class="page wrap board">
     {{ partial('_partials/post/post.njk', {post: page}) }}
   </div>
   {{ comment.render() }}

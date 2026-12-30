@@ -20,7 +20,5 @@
   @keyframes fx-front { to { translate: 0 75rem; } }
   @media (max-width: 767px) { [data-fx]:has(.index.wrap) body::after { background-image: url(/season/effects/canh-hoa/front-phone.svg); background-size: 25rem 75rem; } }
   /* text that sits straight on the page gets a soft patch of page colour, so nothing falls through the words */
-  [data-fx] .divider:not(.pinned), [data-fx] .overview .author .name, [data-fx] .overview .state, [data-fx] .overview .social, [data-fx] #sidebar .panel.contents, [data-fx] #sidebar .panel.related,
-  [data-fx] .article.wrap, [data-fx] .page.wrap, [data-fx] .collapse.wrap, [data-fx] .tag.wrap, [data-fx] .category.wrap { background-color: var(--grey-1); box-shadow: 0 0 .75rem .75rem var(--grey-1); }
-  [data-fx] #main > .wrap:not(.index) { border-top: 1px solid transparent; background-clip: padding-box; box-shadow: 0 1.5rem .75rem .75rem var(--grey-1); } /* pushed down: it must not climb onto the header edge */
+  [data-fx] .divider:not(.pinned), [data-fx] .overview .author .name, [data-fx] .overview .state, [data-fx] .overview .social { background-color: var(--grey-1); box-shadow: 0 0 .75rem .75rem var(--grey-1); }
 }

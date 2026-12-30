@@ -13,7 +13,7 @@
 {% endblock %}
 
 {% block content %}
-  <div class="collapse wrap">
+  <div class="collapse wrap board">
     <h2 class="item header">
         {%- if is_month() %}
           <a href="{{ url_for(config.archive_dir) }}">{{ __('title.all') }}</a> <small>/</small> <a href="{{ url_for(config.archive_dir + '/' + page.year )}}">{{page.year}} {{__('symbol.year')}}</a> <small>/</small> {{page.month}} {{__('symbol.month')}}<small>{{ __('title.archive') }}</small>

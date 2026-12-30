@@ -55,14 +55,13 @@
 [data-season] .overview .menu { padding: 1.25rem .5rem; }
 [data-season] .overview .menu > .item, [data-season] .overview .menu > .item:hover, [data-season] .overview .menu > .item.active { background: none; box-shadow: none; margin-bottom: .75rem; }
 [data-season] .overview .menu > .item > a { display: flex; padding: 0 .5rem; }
-[data-season] #sidebar .tab .item.active, [data-season] #sidebar .tab .item:hover { background: var(--s-btn); color: var(--s-btn-text); box-shadow: none; }
 
 /* ---------- cards: shared frame and base ---------- */
 [data-season] .segments { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3.25rem 2.75rem; align-items: stretch; padding: 0 1.25rem; }
 [data-season] .segments > .item:nth-child(n) { position: relative; box-sizing: border-box; width: auto !important; min-width: 0 !important; height: auto; max-height: none; margin: 0 !important; padding: 1rem; flex-direction: column; background: var(--card-bg); color: var(--s-ink); border-radius: .5rem; box-shadow: 0 .5rem 1.25rem rgba(40, 30, 30, .1); }
 /* the frame line sits about 24/100 into the drawing: --f-o pulls it out onto the card edge.
    --f-w and --f-o stay multiples of 4px so 125% and 150% display scaling lands on whole pixels; otherwise the slices show seams */
-[data-season] .segments.posts > .item::after, [data-season] .segments.sticky::after, .cats .item::after {
+[data-season] .segments.posts > .item::after, [data-season] .segments.sticky::after, [data-season] .board::after, [data-season] .post-nav .item::after, .cats .item::after {
   content: ''; position: absolute; inset: calc(var(--f-o) * -1); border: 1px solid transparent; border-image: var(--f-card) 100 / var(--f-w) / 0 var(--f-fit); pointer-events: none; z-index: 2;
 }
 [data-season] .segments > .item:nth-child(n) .cover { width: 100%; height: 14rem; margin: 0; clip-path: none; border-radius: .25rem; flex: none; }
@@ -75,6 +74,13 @@
 [data-season] .segments .excerpt { line-height: 1.7; max-height: none; -webkit-line-clamp: 2; }
 [data-season] .index.wrap .segments .btn { position: static; align-self: flex-start; margin-top: auto; font-weight: 700; }
 [data-season] .index.wrap .btn::before { content: none; }
+
+/* two cards a row on half-width tracks, so a lone last card can sit in the middle instead of leaving a hole */
+@media (min-width: 768px) {
+  [data-season] .segments.posts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  [data-season] .segments.posts > .item { grid-column: span 2; }
+  [data-season] .segments.posts > .item:last-child:nth-child(odd) { grid-column: 2 / span 2; }
+}
 
 /* ---------- pinned posts: one framed board, a lead story plus a compact list; every title stays visible ---------- */
 [data-season] .divider.pinned {
@@ -98,7 +104,7 @@
 
 /* ---------- the cat: watching the sea from the header edge, peeking over the pinned board, paws beside the headings ---------- */
 [data-season] #waves::after { content: ''; position: absolute; right: var(--cat-x, 22%); bottom: var(--cat-y, 40%); width: 5.5rem; height: 6.4rem; background: var(--cat-sea) center bottom / contain no-repeat; pointer-events: none; }
-[data-season] .segments.sticky::before { content: ''; position: absolute; right: 13%; bottom: 100%; width: 6rem; height: 4.2rem; margin-bottom: -.95rem; background: var(--cat-peek) center bottom / contain no-repeat; pointer-events: none; z-index: 3; }
+[data-season] .segments.sticky::before, [data-season] .board::before { content: ''; position: absolute; right: 13%; bottom: 100%; width: 6rem; height: 4.2rem; margin-bottom: -.95rem; background: var(--cat-peek) center bottom / contain no-repeat; pointer-events: none; z-index: 3; }
 [data-season] .divider:not(.pinned)::before, [data-season] .divider:not(.pinned)::after { background: var(--paw) center / 1.25rem no-repeat, linear-gradient(currentColor 0 0) center / 100% 1px no-repeat; }
 [data-season] .divider:not(.pinned)::before { background-position: right .75rem center, left center; background-size: 1.25rem, calc(100% - 2.75rem) 1px; }
 [data-season] .divider:not(.pinned)::after { background-position: left .75rem center, right center; background-size: 1.25rem, calc(100% - 2.75rem) 1px; }
@@ -112,8 +118,58 @@
 .cats .item > * { position: relative; }
 .cats .item small { font-size: .8125rem; }
 
-/* ---------- article page ---------- */
-[data-season] #sidebar .tab .item { border: 1px solid var(--primary-color); background: var(--card-bg); color: var(--s-ink); }
+/* ---------- every other page (article, contact, categories...): the text sits on a framed board like the pinned posts ---------- */
+[data-season] .board { --f-w: 6rem; --f-o: 1.5rem; background: var(--card-bg); color: var(--s-ink); border-radius: .5rem; }
+[data-season] #main .board { margin: 4.25rem 1.25rem 3.5rem; padding: 2.75rem 2.75rem 2.5rem; }
+[data-season] .board .post.block { padding: 0; }
+/* the breadcrumb is the plaque on the top edge */
+[data-season] .board .breadcrumb {
+  position: absolute; z-index: 3; top: -1.5rem; left: 50%; transform: translateX(-50%); box-sizing: border-box; height: 3rem; margin: 0; padding: 0 2.25rem; max-width: 65%; flex-wrap: nowrap; white-space: nowrap;
+  color: var(--s-btn-text); font-size: .9375rem; font-weight: 700; border: 1px solid transparent; background: linear-gradient(var(--s-btn) 0 0) center / calc(100% - 2rem) calc(100% - 1.5rem) no-repeat; border-image: var(--f-btn-on) 12 40 fill / .75rem 2.5rem / 0 stretch;
+}
+[data-season] .board .breadcrumb :is(a, .ic, .current) { color: inherit; background: none; padding: 0; }
+[data-season] .board .tag.cloud a { color: var(--primary-color) !important; } /* the tag cloud writes its own pale colours inline */
+[data-season] .board .breadcrumb span { white-space: nowrap; }
+[data-season] .board .breadcrumb > span { overflow: hidden; text-overflow: ellipsis; }
+[data-season] .board .md h2 { padding: 0 0 .5rem 2rem; border-bottom: 1px solid var(--s-soft); background: var(--paw) 0 .4em / 1.375rem no-repeat; }
+[data-season] .board .md h2 .anchor::before, [data-season] .board .md h2 .anchor::after { content: none; }
+[data-season] .board .md img { border-radius: .25rem; }
+[data-season] #main .board :is(small, time) { color: var(--s-mute); }
+[data-season] .board .item::before { background: var(--card-bg); }
+[data-season] .board .item.normal::before { background: var(--primary-color); }
+[data-season] .pagination :is(.current, .prev, .next, .page-number):is(.current, :hover) { background: var(--s-btn); color: var(--s-btn-text); box-shadow: none; }
+[data-season] .post-nav { gap: 3rem; margin: 0 1.25rem 3.5rem; }
+[data-season] .post-nav .item { --f-w: 4rem; --f-o: 1rem; position: relative; flex: 1; width: auto; }
+[data-season] .post-nav .item:not(:has(a)) { display: none; }
+
+/* the left column of those pages: tabs, the ringed photo, then the contents on a small framed board */
+[data-season] #sidebar .tab { z-index: 3; }
+[data-season] #sidebar .tab .item, [data-season] #sidebar .tab .item:is(.active, :hover) {
+  box-sizing: border-box; height: 2.5rem; min-width: 3.5rem; margin: 0 .125rem; padding: 0 .875rem; align-items: center; justify-content: center; color: var(--s-ink); border: 1px solid transparent; border-radius: 0; box-shadow: none;
+  background: linear-gradient(var(--s-plaque) 0 0) center / calc(100% - 1.5rem) calc(100% - 1rem) no-repeat; border-image: var(--f-btn) 12 40 fill / .625rem 2rem / 0 stretch;
+}
+[data-season] #sidebar .tab .item:is(.active, :hover) { --s-plaque: var(--s-btn); border-image-source: var(--f-btn-on); color: var(--s-btn-text); }
+[data-season] #sidebar .tab .item.active { padding-left: 1.375rem; }
+[data-season] #sidebar .tab .item.active::before { content: none; }
+[data-season] #sidebar > .inner:has(> .tab) .panels { overflow: visible; box-sizing: border-box; }
+[data-season] #sidebar > .inner:has(> .tab) .panels > .inner { display: flex; flex-direction: column; box-sizing: border-box; }
+[data-season] #sidebar .panel.overview:not(.active) { display: block; order: -1; flex: none; padding-bottom: 0; }
+[data-season] #sidebar .panel.overview:not(.active) > :not(.author), [data-season] #sidebar .panel.overview:not(.active) .author > :not(.image) { display: none; }
+[data-season] #sidebar .panel.overview:not(.active) .author { height: 14rem; }
+[data-season] #sidebar .panel:is(.contents, .related).active {
+  flex: 0 1 auto; min-height: 7rem; overflow: auto; box-sizing: border-box; margin: 1.5rem .75rem 1rem; padding: 1rem 0 0; scrollbar-width: thin;
+  background: var(--card-bg); border: 1.25rem solid transparent; border-image: var(--f-card) 100 / 4rem / .75rem var(--f-fit); /* the real border keeps scrolled text off the drawn one */
+}
+[data-season] #sidebar:is(.affix, .on) > .inner:has(> .tab) .panels { padding-bottom: 3.25rem; } /* the row of arrows sits there */
+[data-season] #sidebar .related li a { white-space: normal; line-height: 1.5; }
+[data-season] .contents .toc-item { white-space: normal; line-height: 1.5; padding: .375rem 0; font-size: .9375rem; }
+[data-season] .contents ol { padding-left: 0; }
+/* the fixed column stays clear of the menu bar while that is on screen */
+[data-season] #sidebar.affix > .inner { transition: top .2s; }
+[data-season] #container:has(#nav:not(.down)) #sidebar.affix > .inner { top: 5.5rem; }
+[data-season] #container:has(#nav:not(.down)) #sidebar.affix .panels { max-height: calc(100vh - 5.5rem); } /* the height itself is set inline by the theme's script */
+@media (max-height: 760px) { [data-season] #sidebar .panel.overview:not(.active) { display: none; } } /* no room for both: the contents win */
+
 [data-season] .md blockquote { border-left: 4px solid var(--s-accent); background: var(--card-bg); color: var(--s-ink); }
 /* small text the theme leaves too faint */
 [data-season] .image-info, [data-season] #copyright, [data-season] #copyright a { color: var(--s-mute); }
@@ -148,6 +204,13 @@
   [data-season] .segments.sticky > .item:nth-child(2) { border-top: 1px solid var(--s-soft); }
   [data-season] .segments.sticky > .item:not(:first-child) .meta { display: none; }
   [data-season] #waves::after { width: 3.75rem; height: 4.4rem; }
-  [data-season] .segments.sticky::before { width: 4.25rem; height: 3rem; right: 4%; margin-bottom: -.65rem; }
+  [data-season] .segments.sticky::before, [data-season] .board::before { width: 4.25rem; height: 3rem; right: 4%; margin-bottom: -.65rem; }
+  [data-season] .board { --f-w: 4.5rem; --f-o: 1rem; }
+  [data-season] #main .board { margin: 3.25rem .75rem 2.5rem; padding: 2.25rem 1.25rem; }
+  [data-season] .board .breadcrumb { left: .75rem; max-width: calc(100% - 6rem); padding: 0 1rem 0 1.75rem; font-size: .875rem; transform: none; }
+  [data-season] .board .breadcrumb > .i-home { display: none; }
+  [data-season] .board .md :is(h1, h3, h4) { padding-left: 0; }
+  [data-season] .board .md h2 { padding-left: 1.75rem; }
+  [data-season] .post-nav { gap: 2.5rem; margin: 0 .75rem 2.5rem; }
   .cats { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0 .5rem; }
 }

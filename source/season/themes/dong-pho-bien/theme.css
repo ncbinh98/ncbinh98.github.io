@@ -16,20 +16,24 @@
 [data-season] #nav .menu > .item:not(.title) > a, [data-season] .index.wrap .btn { padding: 0 1.375rem 0 1.875rem; }
 [data-season] #nav, [data-season] #nav.show { background: var(--s-nav); color: #fff; box-shadow: none; }
 [data-season] #nav::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 2.125rem; margin-top: -3px; background: url(/season/themes/dong-pho-bien/lights.svg) 0 0 / 10rem 2.125rem repeat-x; pointer-events: none; }
-[data-season] .segments.posts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3.25rem 2.25rem; }
+[data-season] .segments.posts { gap: 3.25rem 2.25rem; }
 [data-season] .segments.posts > .item:nth-child(n) { padding: .75rem .75rem 1.25rem; }
 [data-season] .segments.posts > .item:nth-child(n) .cover { height: 10.5rem; }
 [data-season] .segments.posts > .item:nth-child(n) .info { padding: .75rem .25rem 0; }
 [data-season] .segments.posts .info h3 { font-size: 1rem; -webkit-line-clamp: 3; }
 [data-season] .segments.posts .excerpt { font-size: .8125rem; }
-[data-season] .segments.sticky::before { margin-bottom: -.5rem; }
+[data-season] .segments.sticky::before, [data-season] .board::before { margin-bottom: -.5rem; }
 :root[data-theme="dark"][data-season] {
   --s-page: #0f1726; --card-bg: #1a2740; --s-soft: #34466a; --s-ink: #e6edf7; --card-link: #f5a3a0; --s-mute: #a9b8ce; --s-nav: #0a101c; --s-plaque: #1a2740;
   --s-edge: url(/season/themes/dong-pho-bien/edge-dark.svg); --f-btn: url(/season/themes/dong-pho-bien/btn-dark.svg); --paw: url(/season/themes/dong-pho-bien/paw-dark.svg); --f-card: url(/season/themes/dong-pho-bien/card-dark.svg);
 }
-@media (max-width: 1199px) {
-  [data-season] .segments.posts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* three cards a row; one or two left over at the end sit in the middle */
+@media (min-width: 1200px) {
+  [data-season] .segments.posts { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  [data-season] .segments.posts > .item:last-child:nth-child(n) { grid-column: span 2; }
+  [data-season] .segments.posts > .item:last-child:nth-child(3n + 1) { grid-column: 3 / span 2; }
+  [data-season] .segments.posts > .item:nth-last-child(2):nth-child(3n + 1) { grid-column: 2 / span 2; }
 }
 @media (max-width: 767px) {
-  [data-season] .segments.sticky::before { margin-bottom: -.65rem; }
+  [data-season] .segments.sticky::before, [data-season] .board::before { margin-bottom: -.65rem; }
 }
