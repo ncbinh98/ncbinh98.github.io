@@ -1,0 +1,27 @@
+/* Hạ biển xanh. Loaded after the blog's css/season.css; "@/" is this folder. */
+:root[data-season] {
+  --s-ink: #12343b; --s-btn: #ffc83d; --s-btn-text: #12343b; --s-soft: #d5efef; --s-accent: #ffc83d;
+  --s-page: #f3fbfb; --s-hero: url("https://imagevietnam.vnanet.vn//MediaUpload/Org/2023/12/07/vung-tau-17-15-41-55.jpg");
+}
+[data-season] {
+  --s-nav: #0b6e7f; --s-edge: url(/season/themes/ha-bien-xanh/edge.svg); --f-card: url(/season/themes/ha-bien-xanh/card.svg); --f-ring: url(/season/themes/ha-bien-xanh/ring.svg); --f-btn: url(/season/themes/ha-bien-xanh/btn.svg); --f-btn-on: url(/season/themes/ha-bien-xanh/btn-on.svg);
+  --s-plaque: #fffdf6;
+  --f-fit: round;
+  --card-link: #0b6e7f; --card-bg: #fffdf6;
+  --cat-sea: url(/season/themes/ha-bien-xanh/cat-sea.svg); --cat-peek: url(/season/themes/ha-bien-xanh/cat-peek.svg); --paw: url(/season/themes/ha-bien-xanh/paw.svg);
+  --cat-x: 20%; --cat-y: 34%;
+}
+:root[data-season]:not([data-theme="dark"]) { --primary-color: #0b6e7f; }
+@media (min-width: 992px) {
+  [data-season] #imgs { background-size: 150% auto; background-position: 100% 35%; }
+}
+[data-season] #nav, [data-season] #nav.show { background: var(--s-nav); color: #fff; box-shadow: none; }
+[data-season] #nav::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: .875rem; margin-top: -1px; background: var(--s-nav); -webkit-mask: url(/season/themes/ha-bien-xanh/scallop.svg) 0 0 / 5rem .875rem repeat-x; mask: url(/season/themes/ha-bien-xanh/scallop.svg) 0 0 / 5rem .875rem repeat-x; pointer-events: none; }
+[data-season] .segments.posts > .item:nth-child(n) { border-radius: 1rem; padding: .75rem; }
+[data-season] .segments.posts > .item:nth-child(n) .cover { border-radius: .75rem .75rem 0 0; }
+[data-season] .segments.posts > .item:nth-child(n) .info { position: relative; padding: 1.25rem 1.25rem 1.25rem; }
+[data-season] .segments.posts > .item:nth-child(n) .info::before { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: .875rem; margin-bottom: -1px; background: var(--card-bg); transform: scaleY(-1); -webkit-mask: url(/season/themes/ha-bien-xanh/scallop.svg) 0 0 / 5rem .875rem repeat-x; mask: url(/season/themes/ha-bien-xanh/scallop.svg) 0 0 / 5rem .875rem repeat-x; }
+:root[data-theme="dark"][data-season] {
+  --s-page: #0b2025; --card-bg: #12323a; --s-soft: #22505a; --s-ink: #e2f3f4; --card-link: #86d8e1; --s-mute: #a5c4c8; --s-nav: #083f49; --s-plaque: #12323a;
+  --s-edge: url(/season/themes/ha-bien-xanh/edge-dark.svg); --f-btn: url(/season/themes/ha-bien-xanh/btn-dark.svg); --paw: url(/season/themes/ha-bien-xanh/paw-dark.svg);
+}

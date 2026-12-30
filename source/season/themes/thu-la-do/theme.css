@@ -1,0 +1,26 @@
+/* Thu lá đỏ. Loaded after the blog's css/season.css; "@/" is this folder. */
+:root[data-season] {
+  --s-ink: #40291b; --s-btn: #9a3f12; --s-btn-text: #fff; --s-soft: #f1dfc0; --s-accent: #d9952b;
+  --s-page: #fbf3e4; --s-hero: url("https://vcdn1-dulich.vnecdn.net/2022/07/02/Duong-ven-bien-Vung-Tau-Binh-C-2835-2431-1656726926.jpg?w=0&h=0&q=100&dpr=1&fit=crop&s=rtNS6Etz7Cv2bIw8zdpaRQ");
+}
+[data-season] {
+  --s-nav: #fbf3e4; --s-edge: url(/season/themes/thu-la-do/edge.svg); --f-card: url(/season/themes/thu-la-do/card.svg); --f-ring: url(/season/themes/thu-la-do/ring.svg); --f-btn: url(/season/themes/thu-la-do/btn.svg); --f-btn-on: url(/season/themes/thu-la-do/btn-on.svg);
+  --s-plaque: #fffaf0;
+  --card-link: #9a3f12; --card-bg: #fffaf0;
+  --cat-sea: url(/season/themes/thu-la-do/cat-sea.svg); --cat-peek: url(/season/themes/thu-la-do/cat-peek.svg); --paw: url(/season/themes/thu-la-do/paw.svg);
+  --cat-x: 16%; --cat-y: 74%;
+}
+:root[data-season]:not([data-theme="dark"]) { --primary-color: #9a3f12; }
+[data-season] #nav .menu > .item:not(.title) > a, [data-season] .index.wrap .btn { padding: 0 1.375rem 0 1.875rem; }
+[data-season] #nav, [data-season] #nav.show { background: var(--s-nav); box-shadow: none; border-bottom: 3px double #9a3f12; }
+[data-season] .segments.posts { gap: 2.25rem; }
+[data-season] .segments.posts > .item:nth-child(n) { --f-w: 3.5rem; --f-o: .75rem; border-radius: 0; flex-direction: row; gap: 1rem; padding: 1.25rem; }
+[data-season] .segments.posts > .item:nth-child(n) .cover { width: 7rem; height: 7rem; border-radius: 0; }
+[data-season] .segments.posts > .item:nth-child(n) .info { padding: 0; gap: .25rem; justify-content: center; min-width: 0; }
+[data-season] .segments.posts > .item .excerpt, [data-season] .segments.posts > .item .btn, [data-season] .segments.posts > .item .meta.footer { display: none; }
+[data-season] .segments.posts > .item h3 { font-size: 1rem; -webkit-line-clamp: 3; }
+[data-season]:not([data-theme="dark"]) { --s-mute: #57524c; }
+:root[data-theme="dark"][data-season] {
+  --s-page: #211710; --card-bg: #31231a; --s-soft: #54402c; --s-ink: #f5e7d3; --card-link: #f3aa74; --s-mute: #cbb397; --s-nav: #2a1d14; --s-plaque: #31231a;
+  --s-edge: url(/season/themes/thu-la-do/edge-dark.svg); --f-btn: url(/season/themes/thu-la-do/btn-dark.svg); --paw: url(/season/themes/thu-la-do/paw-dark.svg); --f-card: url(/season/themes/thu-la-do/card-dark.svg);
+}

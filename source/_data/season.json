@@ -1,25 +1,42 @@
 {
-  "mode": "auto",
-  "seasons": {
-    "xuan": {
+  "mode": "calendar",
+  "base": {
+    "theme": "",
+    "effect": "",
+    "hero": ""
+  },
+  "slots": [
+    {
+      "name": "Xuân",
       "from": "01-16",
-      "fx": "petals",
+      "to": "04-30",
+      "theme": "xuan-mai-dao",
+      "effect": "canh-hoa",
       "hero": ""
     },
-    "ha": {
+    {
+      "name": "Hạ",
       "from": "05-01",
-      "fx": "none",
+      "to": "08-31",
+      "theme": "ha-bien-xanh",
+      "effect": "",
       "hero": ""
     },
-    "thu": {
+    {
+      "name": "Thu",
       "from": "09-01",
-      "fx": "leaves",
+      "to": "11-30",
+      "theme": "thu-la-do",
+      "effect": "la-roi",
       "hero": ""
     },
-    "dong": {
+    {
+      "name": "Đông",
       "from": "12-01",
-      "fx": "none",
+      "to": "01-15",
+      "theme": "dong-pho-bien",
+      "effect": "",
       "hero": ""
     }
-  }
+  ]
 }
