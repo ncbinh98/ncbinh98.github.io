@@ -8,6 +8,8 @@
 
 /* ---------- defaults a theme can override ---------- */
 [data-season] { --f-w: 5rem; --f-o: 1.25rem; --f-fit: stretch; /* "round" for frames whose edge repeats, such as rope */ --card-bg: #fff; --s-mute: #5f6468; }
+/* invisible, yet not "transparent": older Safari then draws no border-image at all (WebKit bug 217900) */
+:root { --s-clear: rgba(0, 0, 0, .01); }
 
 /* ---------- page ---------- */
 [data-season] main { background: var(--grey-1); }
@@ -25,7 +27,7 @@
 [data-season] .overview .menu > .item > a,
 [data-season] .index.wrap .btn {
   display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; height: 3rem; padding: 0 1.375rem; line-height: 1; white-space: nowrap;
-  color: var(--s-ink); border: 1px solid transparent; border-radius: 0;
+  color: var(--s-ink); border: 1px solid var(--s-clear); border-radius: 0;
   background: linear-gradient(var(--s-plaque) 0 0) center / calc(100% - 2rem) calc(100% - 1.5rem) no-repeat; /* hides hairlines between slices */
   border-image: var(--f-btn) 12 40 fill / .75rem 2.5rem / 0 stretch; transition: filter .2s, transform .2s;
 }
@@ -62,7 +64,7 @@
 /* the frame line sits about 24/100 into the drawing: --f-o pulls it out onto the card edge.
    --f-w and --f-o stay multiples of 4px so 125% and 150% display scaling lands on whole pixels; otherwise the slices show seams */
 [data-season] .segments.posts > .item::after, [data-season] .segments.sticky::after, [data-season] .board::after, [data-season] .post-nav .item::after, .cats .item::after {
-  content: ''; position: absolute; inset: calc(var(--f-o) * -1); border: 1px solid transparent; border-image: var(--f-card) 100 / var(--f-w) / 0 var(--f-fit); pointer-events: none; z-index: 2;
+  content: ''; position: absolute; inset: calc(var(--f-o) * -1); border: 1px solid var(--s-clear); border-image: var(--f-card) 100 / var(--f-w) / 0 var(--f-fit); pointer-events: none; z-index: 2;
 }
 [data-season] .segments > .item:nth-child(n) .cover { width: 100%; height: 14rem; margin: 0; clip-path: none; border-radius: .25rem; flex: none; }
 [data-season] .segments > .item:nth-child(n) .cover a { display: block; height: 100%; }
@@ -85,7 +87,7 @@
 /* ---------- pinned posts: one framed board, a lead story plus a compact list; every title stays visible ---------- */
 [data-season] .divider.pinned {
   display: flex; align-items: center; width: max-content; max-width: 90%; box-sizing: border-box; height: 3rem; margin: 1rem auto -1.5rem; padding: 0 2.25rem; position: relative; z-index: 3;
-  color: var(--s-btn-text); font-size: 1.25rem; border: 1px solid transparent; background: linear-gradient(var(--s-btn) 0 0) center / calc(100% - 2rem) calc(100% - 1.5rem) no-repeat; border-image: var(--f-btn-on) 12 40 fill / .75rem 2.5rem / 0 stretch;
+  color: var(--s-btn-text); font-size: 1.25rem; border: 1px solid var(--s-clear); background: linear-gradient(var(--s-btn) 0 0) center / calc(100% - 2rem) calc(100% - 1.5rem) no-repeat; border-image: var(--f-btn-on) 12 40 fill / .75rem 2.5rem / 0 stretch;
 }
 [data-season] .divider.pinned::before, [data-season] .divider.pinned::after { content: none; }
 [data-season] .segments.sticky { --f-w: 6rem; --f-o: 1.5rem; position: relative; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 0 2rem; margin: 0 1.25rem; padding: 2.75rem 2rem 1.75rem; background: var(--card-bg); }
@@ -125,7 +127,7 @@
 /* the breadcrumb is the plaque on the top edge */
 [data-season] .board .breadcrumb {
   position: absolute; z-index: 3; top: -1.5rem; left: 50%; transform: translateX(-50%); box-sizing: border-box; height: 3rem; margin: 0; padding: 0 2.25rem; max-width: 65%; flex-wrap: nowrap; white-space: nowrap;
-  color: var(--s-btn-text); font-size: .9375rem; font-weight: 700; border: 1px solid transparent; background: linear-gradient(var(--s-btn) 0 0) center / calc(100% - 2rem) calc(100% - 1.5rem) no-repeat; border-image: var(--f-btn-on) 12 40 fill / .75rem 2.5rem / 0 stretch;
+  color: var(--s-btn-text); font-size: .9375rem; font-weight: 700; border: 1px solid var(--s-clear); background: linear-gradient(var(--s-btn) 0 0) center / calc(100% - 2rem) calc(100% - 1.5rem) no-repeat; border-image: var(--f-btn-on) 12 40 fill / .75rem 2.5rem / 0 stretch;
 }
 [data-season] .board .breadcrumb :is(a, .ic, .current) { color: inherit; background: none; padding: 0; }
 [data-season] .board .tag.cloud a { color: var(--primary-color) !important; } /* the tag cloud writes its own pale colours inline */
@@ -145,7 +147,7 @@
 /* the left column of those pages: tabs, the ringed photo, then the contents on a small framed board */
 [data-season] #sidebar .tab { z-index: 3; }
 [data-season] #sidebar .tab .item, [data-season] #sidebar .tab .item:is(.active, :hover) {
-  box-sizing: border-box; height: 2.5rem; min-width: 3.5rem; margin: 0 .125rem; padding: 0 .875rem; align-items: center; justify-content: center; color: var(--s-ink); border: 1px solid transparent; border-radius: 0; box-shadow: none;
+  box-sizing: border-box; height: 2.5rem; min-width: 3.5rem; margin: 0 .125rem; padding: 0 .875rem; align-items: center; justify-content: center; color: var(--s-ink); border: 1px solid var(--s-clear); border-radius: 0; box-shadow: none;
   background: linear-gradient(var(--s-plaque) 0 0) center / calc(100% - 1.5rem) calc(100% - 1rem) no-repeat; border-image: var(--f-btn) 12 40 fill / .625rem 2rem / 0 stretch;
 }
 [data-season] #sidebar .tab .item:is(.active, :hover) { --s-plaque: var(--s-btn); border-image-source: var(--f-btn-on); color: var(--s-btn-text); }
@@ -158,7 +160,7 @@
 [data-season] #sidebar .panel.overview:not(.active) .author { height: 14rem; }
 [data-season] #sidebar .panel:is(.contents, .related).active {
   flex: 0 1 auto; min-height: 7rem; overflow: auto; box-sizing: border-box; margin: 1.5rem .75rem 1rem; padding: 1rem 0 0; scrollbar-width: thin;
-  background: var(--card-bg); border: 1.25rem solid transparent; border-image: var(--f-card) 100 / 4rem / .75rem var(--f-fit); /* the real border keeps scrolled text off the drawn one */
+  background: var(--card-bg); border: 1.25rem solid var(--s-clear); border-image: var(--f-card) 100 / 4rem / .75rem var(--f-fit); /* the real border keeps scrolled text off the drawn one */
 }
 [data-season] #sidebar:is(.affix, .on) > .inner:has(> .tab) .panels { padding-bottom: 3.25rem; } /* the row of arrows sits there */
 [data-season] #sidebar .related li a { white-space: normal; line-height: 1.5; }
