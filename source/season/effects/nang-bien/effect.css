@@ -1,0 +1,39 @@
+/* Nắng biển: below the header wave the page is under water: sun rays, fish, rising bubbles. "@/" is this folder.
+   Fixed layers, bottom to top: page colour -14, rays -13, fish -12, bubbles -11, header photo -9 (the surface, so nothing swims in the sky). */
+@media (prefers-reduced-motion: no-preference) {
+  /* the page colour moves to its own layer, or it would cover the effect */
+  [data-fx] main { position: relative; background: none; }
+  [data-fx] main::before { content: ''; position: absolute; inset: 0; z-index: -14; background: var(--grey-1); }
+  /* the photo scrolls away with the header and stops at the wave (same height as #waves), or it would cover the water */
+  [data-fx] #brand { position: absolute; }
+  [data-fx] #imgs { position: absolute; min-height: 0; height: calc(100% + clamp(5rem, 11vw, 10rem) - 2px); }
+  [data-fx] #waves { box-shadow: 0 1.25rem 1rem -.25rem var(--grey-1); } /* bubbles fade out softly at the surface */
+  :root[data-theme="dark"][data-fx] { --fx-ray: .5; }
+  [data-fx] body::before {
+    content: ''; position: fixed; top: 0; left: -10%; width: 120%; height: 100%; z-index: -13; pointer-events: none; transform-origin: 50% 0;
+    background: url(/season/effects/nang-bien/rays.svg) 0 0 / 100% 100% no-repeat; animation: fx-rays 14s ease-in-out infinite alternate;
+  }
+  [data-fx] #header::before {
+    content: ''; position: fixed; top: -1rem; bottom: -1rem; left: -100rem; width: calc(100% + 100rem); z-index: -12; pointer-events: none;
+    background: url(/season/effects/nang-bien/fish.svg) 0 0 / 100rem 56.25rem; animation: fx-swim 75s linear infinite, fx-bob 6s ease-in-out infinite alternate;
+  }
+  [data-fx] main::after {
+    content: ''; position: fixed; top: 0; bottom: -45rem; left: -1rem; width: calc(100% + 2rem); z-index: -11; pointer-events: none;
+    background: url(/season/effects/nang-bien/bubbles.svg) 0 0 / 45rem 45rem; animation: fx-rise 30s linear infinite, fx-sway 7s ease-in-out infinite alternate;
+  }
+  /* each moves exactly one tile, so the loop does not jump */
+  @keyframes fx-swim { to { translate: 100rem 0; } }
+  @keyframes fx-rise { to { translate: 0 -45rem; } }
+  @keyframes fx-front { to { translate: 0 -75rem; } }
+  @keyframes fx-rays { from { transform: skewX(-4deg); opacity: calc(var(--fx-ray, 1) * .7); } to { transform: skewX(4deg); opacity: var(--fx-ray, 1); } }
+  @keyframes fx-bob { from { transform: translateY(-.75rem); } to { transform: translateY(.75rem); } }
+  @keyframes fx-sway { from { transform: translateX(-1rem); } to { transform: translateX(1rem); } }
+  /* a few clear bubbles pass in front, on post lists only: never over an article or the booking page */
+  [data-fx]:has(.index.wrap) body::after {
+    content: ''; position: fixed; top: 0; bottom: -75rem; left: -1rem; width: calc(100% + 2rem); z-index: 5; pointer-events: none;
+    background: url(/season/effects/nang-bien/front.svg) 0 0 / 90rem 75rem; animation: fx-front 26s linear infinite, fx-sway 6s ease-in-out infinite alternate;
+  }
+  @media (max-width: 767px) { [data-fx]:has(.index.wrap) body::after { background-image: url(/season/effects/nang-bien/front-phone.svg); background-size: 25rem 75rem; } }
+  /* text that sits straight on the page gets a soft patch of page colour, so nothing swims through the words */
+  [data-fx] .divider:not(.pinned), [data-fx] .overview .author .name, [data-fx] .overview .state, [data-fx] .overview .social { background-color: var(--grey-1); box-shadow: 0 0 1.25rem .75rem var(--grey-1); }
+}
