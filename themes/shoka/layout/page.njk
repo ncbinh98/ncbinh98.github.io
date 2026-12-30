@@ -2,18 +2,6 @@
 {% import '_macro/sidebar.njk' as sidebar with context %}
 {% import '_macro/comment.njk' as comment with context %}
 
-{% block title %}
-{%- if page.type === 'categories' %}
-  {{- __('title.all') + __('title.category') }}
-{%- elif page.type === 'tags' %}
-  {{- __('title.all') + __('title.tag') }}
-{%- elif page.type === '404' %}
-  {{- __('title.not_found') }}
-{%- else %}
-  {{- page.title }}
-{%- endif %} |
-{% endblock %}
-
 {% block header %}
   <h1 itemprop="name headline">
     {%- if page.link %}

@@ -3,20 +3,6 @@
 {% import '_macro/comment.njk' as comment with context %}
 {% import '_macro/postmeta.njk' as postmeta with context %}
 
-{% block title %}
-{%- set page_title = page.title %}
-{%- if page.categories and page.categories.length %}
-  {%- set cat_list = '' %}
-  {%- set comma = '' %}
-  {%- for cat in page.categories.toArray() %}
-    {%- set cat_list = cat.name + comma + cat_list%}
-    {%- set comma = ' - ' %}
-  {%- endfor %}
-  {%- set page_title = page_title + ' - ' + cat_list %}
-{%- endif %}
-{{ page_title }} |
-{% endblock %}
-
 {% block header %}
   <h1 itemprop="name headline">
     {%- if page.link %}
