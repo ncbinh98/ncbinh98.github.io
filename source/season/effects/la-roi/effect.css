@@ -1,0 +1,7 @@
+/* Lá rơi: stays inside the header photo, behind the title. "@/" is this folder. */
+[data-fx] #header::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 0; height: calc(100% + 5rem); z-index: -1; pointer-events: none;
+  background: url(/season/effects/la-roi/tile.svg) 0 0 / 45rem 45rem; animation: fx-fall 32s linear infinite;
+}
+@keyframes fx-fall { to { background-position: 0 45rem; } }
+@media (prefers-reduced-motion: reduce) { [data-fx] #header::before { content: none; } }

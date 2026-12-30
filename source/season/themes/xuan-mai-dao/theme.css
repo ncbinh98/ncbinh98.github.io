@@ -1,0 +1,37 @@
+/* Xuân mai đào. Loaded after the blog's css/season.css; "@/" is this folder. */
+:root[data-season] {
+  --s-ink: #4a2b33; --s-btn: #b8325f; --s-btn-text: #fff; --s-soft: #fbdfe3; --s-accent: #f2b632;
+  --s-page: #fffaf3; --s-hero: url("https://i.ibb.co/jPtH8CQJ/extra1.jpg");
+}
+[data-season] {
+  --s-nav: #fff; --s-edge: url(/season/themes/xuan-mai-dao/edge.svg); --f-card: url(/season/themes/xuan-mai-dao/card.svg); --f-ring: url(/season/themes/xuan-mai-dao/ring.svg); --f-btn: url(/season/themes/xuan-mai-dao/btn.svg); --f-btn-on: url(/season/themes/xuan-mai-dao/btn-on.svg);
+  --s-plaque: #fff;
+  --card-link: #b8325f;
+  --cat-sea: url(/season/themes/xuan-mai-dao/cat-sea.svg); --cat-peek: url(/season/themes/xuan-mai-dao/cat-peek.svg); --paw: url(/season/themes/xuan-mai-dao/paw.svg);
+  --cat-x: 24%; --cat-y: 36%;
+}
+:root[data-season]:not([data-theme="dark"]) { --primary-color: #b8325f; }
+[data-season] #waves { background-size: cover; }
+[data-season] #nav, [data-season] #nav.show { background: var(--s-nav); box-shadow: 0 .25rem 1rem rgba(90, 40, 55, .15); border-bottom: 3px double #e0a526; }
+[data-season] .segments.posts > .item:nth-child(n) {
+  box-shadow: none; --n: 1.3rem;
+  background:
+    radial-gradient(circle at 0 0, transparent var(--n), var(--card-bg) calc(var(--n) + 1px)) 0 0 / 51% 51% no-repeat,
+    radial-gradient(circle at 100% 0, transparent var(--n), var(--card-bg) calc(var(--n) + 1px)) 100% 0 / 51% 51% no-repeat,
+    radial-gradient(circle at 0 100%, transparent var(--n), var(--card-bg) calc(var(--n) + 1px)) 0 100% / 51% 51% no-repeat,
+    radial-gradient(circle at 100% 100%, transparent var(--n), var(--card-bg) calc(var(--n) + 1px)) 100% 100% / 51% 51% no-repeat;
+}
+[data-season] .segments.posts > .item:nth-child(n) { padding: 1.375rem; }
+[data-season] .segments.posts > .item:nth-child(n) .cover { height: 15rem; border-radius: 50% 50% .25rem .25rem / 42% 42% .25rem .25rem; }
+[data-season] .segments.posts > .item:nth-child(n) .info { align-items: center; text-align: center; padding-bottom: .25rem; }
+[data-season] .index.wrap .segments .btn { align-self: center; }
+[data-season] .segments.sticky > .item:first-child .cover { border-radius: 50% 50% .25rem .25rem / 38% 38% .25rem .25rem; }
+[data-season] .segments.sticky { background: linear-gradient(var(--card-bg) 0 0) 50% 50% / calc(100% - 3rem) 100% no-repeat, linear-gradient(var(--card-bg) 0 0) 50% 50% / 100% calc(100% - 3rem) no-repeat; }
+[data-season] .cats .item, [data-season] .cats .item::before { border-radius: .75rem; }
+:root[data-theme="dark"][data-season] {
+  --s-page: #231820; --card-bg: #31222b; --s-soft: #4a323e; --s-ink: #f5e6e8; --card-link: #f7a3bb; --s-mute: #c9b0b6; --s-nav: #2b1d26; --s-plaque: #31222b;
+  --s-edge: url(/season/themes/xuan-mai-dao/edge-dark.svg); --f-btn: url(/season/themes/xuan-mai-dao/btn-dark.svg); --paw: url(/season/themes/xuan-mai-dao/paw-dark.svg); --f-card: url(/season/themes/xuan-mai-dao/card-dark.svg);
+}
+@media (max-width: 767px) {
+  [data-season] { --cat-y: 18%; }
+}
