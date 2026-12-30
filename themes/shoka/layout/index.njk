@@ -1,5 +1,4 @@
 {% extends '_partials/layout.njk' %}
-{% import '_macro/card.njk' as card with context %}
 {% import '_macro/postmeta.njk' as postmeta with context %}
 {% import '_macro/segment.njk' as segment with context %}
 
@@ -7,7 +6,7 @@
   <div class="index wrap">
     {%- if page.current == 1 %}
       {%- if page.sticky.length > 0%}
-      <h2 class="divider">{{ __('index.sticky') }}</h2>
+      <h2 class="divider pinned">{{ __('index.sticky') }}</h2>
       {%- set sticky = page.sticky.toArray() %}
       <div class="segments sticky">
         {%- for post in sticky %}
@@ -18,9 +17,9 @@
 
       {%- if page.catlist.length > 0%}
       <h2 class="divider">{{ __('index.category') }}</h2>
-      <div class="cards">
+      <div class="cats">
         {%- for cat in page.catlist %}
-          {{ card.render(cat) }}
+          <a class="item" href="{{ url_for(cat.path) }}" style="background-image:url('{{ url_for(theme.statics + cat.slug + '/cover.jpg') }}')"><strong>{{ cat.name }}</strong><small>{{ _p('counter.index.post', cat.length) }}</small></a>
         {%- endfor %}
       </div>
       {%- endif %}
