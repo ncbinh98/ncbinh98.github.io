@@ -37,6 +37,14 @@
       "theme": "dong-pho-bien",
       "effect": "tuyet-roi",
       "hero": ""
+    },
+    {
+      "name": "Trung thu 2027",
+      "from": "09-11",
+      "to": "09-20",
+      "theme": "trung-thu-2027",
+      "effect": "den-long",
+      "hero": ""
     }
   ]
 }

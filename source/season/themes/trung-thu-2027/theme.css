@@ -1,0 +1,53 @@
+/* Trung thu 2027. Loaded after the blog's css/season.css; "@/" is this folder. */
+:root[data-season] {
+  --s-ink: #2d2550; --s-btn: #c22d2a; --s-btn-text: #fff; --s-soft: #ddd5ee; --s-accent: #f0b93a;
+  --s-page: #f5f2fa; --s-hero: url(/season/themes/trung-thu-2027/hero.svg);
+}
+[data-season] {
+  --s-nav: #2a2160; --s-edge: url(/season/themes/trung-thu-2027/edge.svg); --f-card: url(/season/themes/trung-thu-2027/card.svg); --f-ring: url(/season/themes/trung-thu-2027/ring.svg); --f-btn: url(/season/themes/trung-thu-2027/btn.svg); --f-btn-on: url(/season/themes/trung-thu-2027/btn-on.svg);
+  --s-plaque: #fffdf4; --f-fit: round;
+  --card-link: #43348c; --card-bg: #fffdf4;
+  --cat-sea: url(/season/themes/trung-thu-2027/cat-sea.svg); --cat-peek: url(/season/themes/trung-thu-2027/cat-peek.svg); --paw: url(/season/themes/trung-thu-2027/paw.svg);
+  --cat-x: 20%; --cat-y: 34%;
+}
+:root[data-season]:not([data-theme="dark"]) { --primary-color: #b52a26; }
+[data-season]:not([data-theme="dark"]) { --s-mute: #5b5570; }
+[data-season] #waves { background-size: cover; }
+[data-season] #nav, [data-season] #nav.show { background: var(--s-nav); box-shadow: none; border-bottom: 3px solid #f0b93a; }
+[data-season] #nav .menu > .title > a, [data-season] #nav .right .item, [data-season] #nav .toggle { color: #fff; }
+[data-season] #nav .menu > .item:not(.title) > a, [data-season] .index.wrap .btn { padding: 0 1.5rem 0 1.875rem; }
+/* a strip under each bamboo rod hides hairlines between frame slices at 125% and 150% scaling */
+[data-season] .segments.posts > .item::after, [data-season] .segments.sticky::after, [data-season] .board::after, [data-season] .post-nav .item::after, [data-season] .cats .item::after {
+  --at: calc(var(--f-w) * .2); --thick: calc(var(--f-w) * .08); --long: calc(100% - 1.8 * var(--f-w));
+  background:
+    linear-gradient(#8db04a 0 0) 50% var(--at) / var(--long) var(--thick) no-repeat,
+    linear-gradient(#8db04a 0 0) 50% calc(100% - var(--at)) / var(--long) var(--thick) no-repeat,
+    linear-gradient(#8db04a 0 0) var(--at) 50% / var(--thick) var(--long) no-repeat,
+    linear-gradient(#8db04a 0 0) calc(100% - var(--at)) 50% / var(--thick) var(--long) no-repeat;
+}
+/* every photo is a full moon */
+[data-season] .segments.posts { gap: 3rem 2.25rem; }
+[data-season] .segments.posts > .item:nth-child(n) { --f-w: 4rem; --f-o: 1rem; border-radius: 0; padding: 2rem 1rem 1.5rem; align-items: center; }
+[data-season] .segments.posts > .item:nth-child(n) .cover { width: min(100%, 11rem); height: auto; aspect-ratio: 1; border-radius: 50%; box-shadow: 0 0 0 .25rem #fffdf4, 0 0 0 .5rem #f0b93a, 0 0 1.75rem .5rem rgba(240, 185, 58, .45); }
+[data-season] .segments.posts > .item:nth-child(n) .info { align-items: center; text-align: center; padding: 1.5rem 0 0; }
+[data-season] .segments.posts > .item:nth-child(n) .meta { justify-content: center; }
+[data-season] .segments.posts > .item h3 { font-size: 1rem; -webkit-line-clamp: 3; }
+[data-season] .index.wrap .segments.posts .btn { align-self: center; }
+[data-season] .segments.sticky, [data-season] .board { border-radius: 0; }
+:root[data-theme="dark"][data-season] {
+  --s-page: #17132e; --card-bg: #241d45; --s-soft: #41376e; --s-ink: #efe9ff; --card-link: #ffd479; --s-mute: #bdb3dc; --s-nav: #1d1839; --s-plaque: #2a2250;
+  --s-edge: url(/season/themes/trung-thu-2027/edge-dark.svg); --f-btn: url(/season/themes/trung-thu-2027/btn-dark.svg); --paw: url(/season/themes/trung-thu-2027/paw-dark.svg);
+}
+/* three cards a row; one or two left over at the end sit in the middle */
+@media (min-width: 1200px) {
+  [data-season] .segments.posts { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  [data-season] .segments.posts > .item:last-child:nth-child(n) { grid-column: span 2; }
+  [data-season] .segments.posts > .item:last-child:nth-child(3n + 1) { grid-column: 3 / span 2; }
+  [data-season] .segments.posts > .item:nth-last-child(2):nth-child(3n + 1) { grid-column: 2 / span 2; }
+}
+@media (max-width: 767px) {
+  [data-season] { --cat-y: 30%; }
+  :root[data-season] { --s-hero: url(/season/themes/trung-thu-2027/hero-phone.svg); } /* the moon rises below the title */
+  [data-season] #imgs { background-position: 82% center; }
+  [data-season] .segments.posts > .item:nth-child(n) .cover { width: 13rem; }
+}
