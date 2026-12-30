@@ -1,63 +1,24 @@
-/* Four season skins. <html data-season="xuan|ha|thu|dong"> is set in <head> before first paint; without it this file does nothing.
-   Falling petals, leaves and snow are not here: see season-fx.css. */
-
-/* ---------- palette ---------- */
-:root[data-season="xuan"] {
-  --s-ink: #4a2b33; --s-btn: #b8325f; --s-btn-text: #fff; --s-soft: #fbdfe3; --s-accent: #f2b632;
-  --s-page: #fffaf3; --s-hero: url("https://i.ibb.co/jPtH8CQJ/extra1.jpg");
-}
-:root[data-season="ha"] {
-  --s-ink: #12343b; --s-btn: #ffc83d; --s-btn-text: #12343b; --s-soft: #d5efef; --s-accent: #ffc83d;
-  --s-page: #f3fbfb; --s-hero: url("https://imagevietnam.vnanet.vn//MediaUpload/Org/2023/12/07/vung-tau-17-15-41-55.jpg");
-}
-:root[data-season="thu"] {
-  --s-ink: #40291b; --s-btn: #9a3f12; --s-btn-text: #fff; --s-soft: #f1dfc0; --s-accent: #d9952b;
-  --s-page: #fbf3e4; --s-hero: url("https://vcdn1-dulich.vnecdn.net/2022/07/02/Duong-ven-bien-Vung-Tau-Binh-C-2835-2431-1656726926.jpg?w=0&h=0&q=100&dpr=1&fit=crop&s=rtNS6Etz7Cv2bIw8zdpaRQ");
-}
-:root[data-season="dong"] {
-  --s-ink: #1b2a41; --s-btn: #f2c879; --s-btn-text: #1b2a41; --s-soft: #dfe7f1; --s-accent: #f2c879;
-  --s-page: #f4f7fb; --s-hero: url("https://www.tripsavvy.com/thmb/nnfsL7Nznn5gfvobRqQq6oL1Vnc=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/GettyImages-1275344927-4f31a1c689564e3095aace04c33f889b.jpg");
-}
-:root[data-season="xuan"]:not([data-theme="dark"]) { --primary-color: #b8325f; }
-:root[data-season="ha"]:not([data-theme="dark"]) { --primary-color: #0b6e7f; }
-:root[data-season="thu"]:not([data-theme="dark"]) { --primary-color: #9a3f12; }
-:root[data-season="dong"]:not([data-theme="dark"]) { --primary-color: #a3262f; }
+/* The shared layout for every seasonal theme. <html data-season="<theme id>"> is set in <head> before first paint; without it
+   only .cats below applies. Colours and drawings come from the theme's own css, loaded after this file (scripts/season.js).
+   Themes and effects are designed in the manager app (sunbeam-web-management/library) and copied to source/season when chosen. */
 :root[data-season]:not([data-theme="dark"]) {
   --grey-1: var(--s-page); --grey-2: var(--s-soft); --body-bg-shadow: var(--s-soft);
   --text-color: var(--s-ink); --grey-5: #5f6468;
 }
 
-
-/* ---------- frames: 9-slice drawings in /season ---------- */
-[data-season="xuan"] { --s-nav: #fff; --s-edge: url(/season/spring-edge.svg); --f-card: url(/season/card-xuan.svg); --f-ring: url(/season/ring-xuan.svg); --f-btn: url(/season/btn-xuan.svg); --f-btn-on: url(/season/btn-xuan-on.svg); }
-[data-season="ha"] { --s-nav: #0b6e7f; --s-edge: url(/season/summer-edge.svg); --f-card: url(/season/card-ha.svg); --f-ring: url(/season/ring-ha.svg); --f-btn: url(/season/btn-ha.svg); --f-btn-on: url(/season/btn-ha-on.svg); }
-[data-season="thu"] { --s-nav: #fbf3e4; --s-edge: url(/season/hills.svg); --f-card: url(/season/card-thu.svg); --f-ring: url(/season/ring-thu.svg); --f-btn: url(/season/btn-thu.svg); --f-btn-on: url(/season/btn-thu-on.svg); }
-[data-season="dong"] { --s-nav: #1b2a41; --s-edge: url(/season/skyline.svg); --f-card: url(/season/card-dong.svg); --f-ring: url(/season/ring-dong.svg); --f-btn: url(/season/btn-dong.svg); --f-btn-on: url(/season/btn-dong-on.svg); }
-[data-season] { --f-w: 5rem; --f-o: 1.25rem; --f-fit: stretch; --card-bg: #fff; --s-mute: #5f6468; }
-[data-season="xuan"] { --s-plaque: #fff; }
-[data-season="ha"] { --s-plaque: #fffdf6; }
-[data-season="thu"] { --s-plaque: #fffaf0; }
-[data-season="dong"] { --s-plaque: #fdfefe; }
-[data-season="ha"], [data-season="dong"] { --f-fit: round; } /* rope and garland repeat; plain lines stretch */
+/* ---------- defaults a theme can override ---------- */
+[data-season] { --f-w: 5rem; --f-o: 1.25rem; --f-fit: stretch; /* "round" for frames whose edge repeats, such as rope */ --card-bg: #fff; --s-mute: #5f6468; }
 
 /* ---------- page ---------- */
 [data-season] main { background: var(--grey-1); }
 [data-season] #main { background: none; box-shadow: none; }
 [data-season] #imgs { background: #363636 var(--s-hero) center / cover no-repeat; }
 [data-season] #imgs ul { display: none; }
-[data-season] #waves { position: relative; height: 11vw; min-height: 5rem; max-height: 10rem; margin-bottom: -1px; background: center bottom / 100% 100% no-repeat; }
+[data-season] #waves { position: relative; height: 11vw; min-height: 5rem; max-height: 10rem; margin-bottom: -1px; background: var(--s-edge) center bottom / 100% 100% no-repeat; }
 [data-season] #waves svg { display: none; }
-[data-season="xuan"] #waves { background-image: var(--s-edge); background-size: cover; }
-[data-season="ha"] #waves { background-image: var(--s-edge); }
-[data-season="thu"] #waves { background-image: var(--s-edge); }
-[data-season="dong"] #waves { background-image: var(--s-edge); background-size: cover; }
 [data-season] .divider { color: var(--text-color); letter-spacing: 0; text-transform: none; font-size: 1.5rem; margin: 2.75rem 0 2rem; }
 [data-season] #footer { color: var(--text-color); }
 [data-season] a:focus-visible { outline: 3px solid var(--primary-color); outline-offset: 3px; }
-/* the summer photo is half city: zoom to put the sea behind the title */
-@media (min-width: 992px) {
-  [data-season="ha"] #imgs { background-size: 150% auto; background-position: 100% 35%; }
-}
 
 /* ---------- framed buttons: header, sidebar, cards share one plaque ---------- */
 [data-season] #nav .menu > .item:not(.title) > a,
@@ -76,8 +37,6 @@
 }
 [data-season] .index.wrap .btn:hover, [data-season] #nav .menu > .item > a[href$="/booking/"]:hover { filter: brightness(1.06); transform: translateY(-2px); }
 
-[data-season="dong"] #nav .menu > .item:not(.title) > a, [data-season="dong"] .index.wrap .btn, [data-season="thu"] #nav .menu > .item:not(.title) > a, [data-season="thu"] .index.wrap .btn { padding: 0 1.375rem 0 1.875rem; }
-
 /* ---------- header ---------- */
 [data-season] #nav { text-shadow: none; color: var(--s-ink); height: 4.25rem; }
 [data-season] #nav.down { transform: translateY(-175%); }
@@ -87,12 +46,6 @@
 [data-season] #nav .menu > .title { padding: 0 .75rem 0 0; white-space: nowrap; font-weight: 700; }
 [data-season] #nav .line { background: currentColor; box-shadow: none; }
 [data-season] #nav .submenu { top: 100%; margin-top: 0; background: var(--card-bg); color: var(--s-ink); border-radius: .5rem; }
-[data-season="xuan"] #nav, [data-season="xuan"] #nav.show { background: var(--s-nav); box-shadow: 0 .25rem 1rem rgba(90, 40, 55, .15); border-bottom: 3px double #e0a526; }
-[data-season="ha"] #nav, [data-season="ha"] #nav.show { background: var(--s-nav); color: #fff; box-shadow: none; }
-[data-season="ha"] #nav::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: .875rem; margin-top: -1px; background: var(--s-nav); -webkit-mask: url(/season/scallop.svg) 0 0 / 5rem .875rem repeat-x; mask: url(/season/scallop.svg) 0 0 / 5rem .875rem repeat-x; pointer-events: none; }
-[data-season="thu"] #nav, [data-season="thu"] #nav.show { background: var(--s-nav); box-shadow: none; border-bottom: 3px double #9a3f12; }
-[data-season="dong"] #nav, [data-season="dong"] #nav.show { background: var(--s-nav); color: #fff; box-shadow: none; }
-[data-season="dong"] #nav::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 2.125rem; margin-top: -3px; background: url(/season/lights.svg) 0 0 / 10rem 2.125rem repeat-x; pointer-events: none; }
 
 /* ---------- sidebar: ring around the photo, plaques for the menu ---------- */
 [data-season] .overview .author { position: relative; padding-top: 2rem; }
@@ -123,46 +76,6 @@
 [data-season] .index.wrap .segments .btn { position: static; align-self: flex-start; margin-top: auto; font-weight: 700; }
 [data-season] .index.wrap .btn::before { content: none; }
 
-/* Xuân: rose and gold frame with cut corners, arched garden window */
-[data-season="xuan"] { --card-link: #b8325f; }
-[data-season="xuan"] .segments.posts > .item:nth-child(n) {
-  box-shadow: none; --n: 1.3rem;
-  background:
-    radial-gradient(circle at 0 0, transparent var(--n), var(--card-bg) calc(var(--n) + 1px)) 0 0 / 51% 51% no-repeat,
-    radial-gradient(circle at 100% 0, transparent var(--n), var(--card-bg) calc(var(--n) + 1px)) 100% 0 / 51% 51% no-repeat,
-    radial-gradient(circle at 0 100%, transparent var(--n), var(--card-bg) calc(var(--n) + 1px)) 0 100% / 51% 51% no-repeat,
-    radial-gradient(circle at 100% 100%, transparent var(--n), var(--card-bg) calc(var(--n) + 1px)) 100% 100% / 51% 51% no-repeat;
-}
-[data-season="xuan"] .segments.posts > .item:nth-child(n) { padding: 1.375rem; }
-[data-season="xuan"] .segments.posts > .item:nth-child(n) .cover { height: 15rem; border-radius: 50% 50% .25rem .25rem / 42% 42% .25rem .25rem; }
-[data-season="xuan"] .segments.posts > .item:nth-child(n) .info { align-items: center; text-align: center; padding-bottom: .25rem; }
-[data-season="xuan"] .index.wrap .segments .btn { align-self: center; }
-
-/* Hạ: rope frame, scalloped sea under the photo */
-[data-season="ha"] { --card-link: #0b6e7f; --card-bg: #fffdf6; }
-[data-season="ha"] .segments.posts > .item:nth-child(n) { border-radius: 1rem; padding: .75rem; }
-[data-season="ha"] .segments.posts > .item:nth-child(n) .cover { border-radius: .75rem .75rem 0 0; }
-[data-season="ha"] .segments.posts > .item:nth-child(n) .info { position: relative; padding: 1.25rem 1.25rem 1.25rem; }
-[data-season="ha"] .segments.posts > .item:nth-child(n) .info::before { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: .875rem; margin-bottom: -1px; background: var(--card-bg); transform: scaleY(-1); -webkit-mask: url(/season/scallop.svg) 0 0 / 5rem .875rem repeat-x; mask: url(/season/scallop.svg) 0 0 / 5rem .875rem repeat-x; }
-
-/* Thu: fretwork frame, small side-by-side cards */
-[data-season="thu"] { --card-link: #9a3f12; --card-bg: #fffaf0; }
-[data-season="thu"] .segments.posts { gap: 2.25rem; }
-[data-season="thu"] .segments.posts > .item:nth-child(n) { --f-w: 3.5rem; --f-o: .75rem; border-radius: 0; flex-direction: row; gap: 1rem; padding: 1.25rem; }
-[data-season="thu"] .segments.posts > .item:nth-child(n) .cover { width: 7rem; height: 7rem; border-radius: 0; }
-[data-season="thu"] .segments.posts > .item:nth-child(n) .info { padding: 0; gap: .25rem; justify-content: center; min-width: 0; }
-[data-season="thu"] .segments.posts > .item .excerpt, [data-season="thu"] .segments.posts > .item .btn, [data-season="thu"] .segments.posts > .item .meta.footer { display: none; }
-[data-season="thu"] .segments.posts > .item h3 { font-size: 1rem; -webkit-line-clamp: 3; }
-
-/* Đông: garland and snow on top of each card, compact grid */
-[data-season="dong"] { --card-link: #a3262f; --f-w: 4.5rem; --f-o: 1rem; }
-[data-season="dong"] .segments.posts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3.25rem 2.25rem; }
-[data-season="dong"] .segments.posts > .item:nth-child(n) { padding: .75rem .75rem 1.25rem; }
-[data-season="dong"] .segments.posts > .item:nth-child(n) .cover { height: 10.5rem; }
-[data-season="dong"] .segments.posts > .item:nth-child(n) .info { padding: .75rem .25rem 0; }
-[data-season="dong"] .segments.posts .info h3 { font-size: 1rem; -webkit-line-clamp: 3; }
-[data-season="dong"] .segments.posts .excerpt { font-size: .8125rem; }
-
 /* ---------- pinned posts: one framed board, a lead story plus a compact list; every title stays visible ---------- */
 [data-season] .divider.pinned {
   display: flex; align-items: center; width: max-content; max-width: 90%; box-sizing: border-box; height: 3rem; margin: 1rem auto -1.5rem; padding: 0 2.25rem; position: relative; z-index: 3;
@@ -182,21 +95,10 @@
 [data-season] .segments.sticky > .item:first-child .info { flex: none; gap: .375rem; }
 [data-season] .segments.sticky > .item:first-child h3 { font-size: 1.25rem; }
 [data-season] .segments.sticky > .item:first-child .btn { margin-top: .25rem; }
-[data-season="xuan"] .segments.sticky > .item:first-child .cover { border-radius: 50% 50% .25rem .25rem / 38% 38% .25rem .25rem; }
-[data-season="xuan"] .segments.sticky { background: linear-gradient(var(--card-bg) 0 0) 50% 50% / calc(100% - 3rem) 100% no-repeat, linear-gradient(var(--card-bg) 0 0) 50% 50% / 100% calc(100% - 3rem) no-repeat; }
 
 /* ---------- the cat: watching the sea from the header edge, peeking over the pinned board, paws beside the headings ---------- */
-[data-season="xuan"] { --cat-sea: url(/season/cat-sea-xuan.svg); --cat-peek: url(/season/cat-peek-xuan.svg); --paw: url(/season/paw-xuan.svg); }
-[data-season="ha"] { --cat-sea: url(/season/cat-sea-ha.svg); --cat-peek: url(/season/cat-peek-ha.svg); --paw: url(/season/paw-ha.svg); }
-[data-season="thu"] { --cat-sea: url(/season/cat-sea-thu.svg); --cat-peek: url(/season/cat-peek-thu.svg); --paw: url(/season/paw-thu.svg); }
-[data-season="dong"] { --cat-sea: url(/season/cat-sea-dong.svg); --cat-peek: url(/season/cat-peek-dong.svg); --paw: url(/season/paw-dong.svg); }
 [data-season] #waves::after { content: ''; position: absolute; right: var(--cat-x, 22%); bottom: var(--cat-y, 40%); width: 5.5rem; height: 6.4rem; background: var(--cat-sea) center bottom / contain no-repeat; pointer-events: none; }
-[data-season="xuan"] { --cat-x: 24%; --cat-y: 36%; }
-[data-season="ha"] { --cat-x: 20%; --cat-y: 34%; }
-[data-season="thu"] { --cat-x: 16%; --cat-y: 74%; }
-[data-season="dong"] { --cat-x: 36%; --cat-y: 58%; }
 [data-season] .segments.sticky::before { content: ''; position: absolute; right: 13%; bottom: 100%; width: 6rem; height: 4.2rem; margin-bottom: -.95rem; background: var(--cat-peek) center bottom / contain no-repeat; pointer-events: none; z-index: 3; }
-[data-season="dong"] .segments.sticky::before { margin-bottom: -.5rem; }
 [data-season] .divider:not(.pinned)::before, [data-season] .divider:not(.pinned)::after { background: var(--paw) center / 1.25rem no-repeat, linear-gradient(currentColor 0 0) center / 100% 1px no-repeat; }
 [data-season] .divider:not(.pinned)::before { background-position: right .75rem center, left center; background-size: 1.25rem, calc(100% - 2.75rem) 1px; }
 [data-season] .divider:not(.pinned)::after { background-position: left .75rem center, right center; background-size: 1.25rem, calc(100% - 2.75rem) 1px; }
@@ -208,16 +110,13 @@
 .cats .item:hover::before { background: rgba(0, 0, 0, .35); }
 .cats .item:hover { color: #fff; }
 .cats .item > * { position: relative; }
-[data-season="xuan"] .cats .item, [data-season="xuan"] .cats .item::before { border-radius: .75rem; }
 .cats .item small { font-size: .8125rem; }
 
 /* ---------- article page ---------- */
 [data-season] #sidebar .tab .item { border: 1px solid var(--primary-color); background: var(--card-bg); color: var(--s-ink); }
 [data-season] .md blockquote { border-left: 4px solid var(--s-accent); background: var(--card-bg); color: var(--s-ink); }
-
 /* small text the theme leaves too faint */
 [data-season] .image-info, [data-season] #copyright, [data-season] #copyright a { color: var(--s-mute); }
-[data-season="thu"]:not([data-theme="dark"]) { --s-mute: #57524c; }
 [data-season]:not([data-theme="dark"]) .warning { --note-text: #7a6100; }
 [data-theme="dark"][data-season] .primary { --note-text: #d0b0f2; }
 [data-theme="dark"][data-season] .info { --note-text: #a5c8f0; }
@@ -226,22 +125,6 @@
 [data-theme="dark"][data-season] .danger { --note-text: #f7a6b6; }
 
 /* ---------- dark mode: each season gets its own night colours, not one shared grey ---------- */
-:root[data-theme="dark"][data-season="xuan"] {
-  --s-page: #231820; --card-bg: #31222b; --s-soft: #4a323e; --s-ink: #f5e6e8; --card-link: #f7a3bb; --s-mute: #c9b0b6; --s-nav: #2b1d26; --s-plaque: #31222b;
-  --s-edge: url(/season/spring-edge-dark.svg); --f-btn: url(/season/btn-xuan-dark.svg); --paw: url(/season/paw-xuan-dark.svg); --f-card: url(/season/card-xuan-dark.svg);
-}
-:root[data-theme="dark"][data-season="ha"] {
-  --s-page: #0b2025; --card-bg: #12323a; --s-soft: #22505a; --s-ink: #e2f3f4; --card-link: #86d8e1; --s-mute: #a5c4c8; --s-nav: #083f49; --s-plaque: #12323a;
-  --s-edge: url(/season/summer-edge-dark.svg); --f-btn: url(/season/btn-ha-dark.svg); --paw: url(/season/paw-ha-dark.svg);
-}
-:root[data-theme="dark"][data-season="thu"] {
-  --s-page: #211710; --card-bg: #31231a; --s-soft: #54402c; --s-ink: #f5e7d3; --card-link: #f3aa74; --s-mute: #cbb397; --s-nav: #2a1d14; --s-plaque: #31231a;
-  --s-edge: url(/season/hills-dark.svg); --f-btn: url(/season/btn-thu-dark.svg); --paw: url(/season/paw-thu-dark.svg); --f-card: url(/season/card-thu-dark.svg);
-}
-:root[data-theme="dark"][data-season="dong"] {
-  --s-page: #0f1726; --card-bg: #1a2740; --s-soft: #34466a; --s-ink: #e6edf7; --card-link: #f5a3a0; --s-mute: #a9b8ce; --s-nav: #0a101c; --s-plaque: #1a2740;
-  --s-edge: url(/season/skyline-dark.svg); --f-btn: url(/season/btn-dong-dark.svg); --paw: url(/season/paw-dong-dark.svg); --f-card: url(/season/card-dong-dark.svg);
-}
 :root[data-theme="dark"][data-season] {
   --primary-color: var(--card-link); --text-color: var(--s-ink); --grey-0: var(--card-bg); --grey-1: var(--s-page); --grey-2: var(--s-soft); --grey-5: var(--s-mute); --body-bg-shadow: var(--s-page);
 }
@@ -251,10 +134,10 @@
 /* ---------- smaller screens ---------- */
 @media (max-width: 1199px) {
   [data-season] #nav .menu > .item > a .ic { display: none; }
-  [data-season="dong"] .segments.posts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 991px) {
-  [data-season] #nav .menu > .item:not(.title) { display: none; } /* the drawer has them */
+  [data-season] #nav .menu > .item:not(.title) { display: none; }
+  /* the drawer has them */
   [data-season] #nav .menu { justify-content: center; }
 }
 @media (max-width: 767px) {
@@ -265,7 +148,6 @@
   [data-season] .segments.sticky > .item:nth-child(2) { border-top: 1px solid var(--s-soft); }
   [data-season] .segments.sticky > .item:not(:first-child) .meta { display: none; }
   [data-season] #waves::after { width: 3.75rem; height: 4.4rem; }
-  [data-season="xuan"] { --cat-y: 18%; }
   [data-season] .segments.sticky::before { width: 4.25rem; height: 3rem; right: 4%; margin-bottom: -.65rem; }
   .cats { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0 .5rem; }
 }
