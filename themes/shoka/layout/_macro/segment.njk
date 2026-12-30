@@ -16,7 +16,7 @@
       {% elif item.excerpt %}
         {{ item.excerpt }}
       {% else %}
-        {{ item.content | striptags(true) | escape | truncate(300) }}
+        {{ item.content | striptags(true) | truncate(300) }}
       {%- endif %}
     </div>
     {%- if item.categories.length > 0 %}
@@ -27,7 +27,7 @@
       </span>
     </div>
     {%- endif %}
-    {{ _url(item.link or item.path, 'more...', {itemprop: 'url', title: postText, class: 'btn'}) }}
+    {{ _url(item.link or item.path, __('index.more'), {itemprop: 'url', title: postText, class: 'btn'}) }}
   </div>
 </article>
 {% endmacro %}
