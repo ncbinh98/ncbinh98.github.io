@@ -12,8 +12,13 @@
 }
 :root[data-season]:not([data-theme="dark"]) { --primary-color: #b52a26; }
 [data-season]:not([data-theme="dark"]) { --s-mute: #5b5570; }
-[data-season] #waves { background-size: cover; }
+/* a box as tall as the drawing needs (160 / 1440 of the width), or wide screens crop its top */
+[data-season] #waves { background: none; }
+[data-season] #waves::before { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: max(100%, 11.12vw); background: var(--s-edge) center bottom / cover no-repeat; pointer-events: none; }
 [data-season] #nav, [data-season] #nav.show { background: var(--s-nav); box-shadow: none; border-bottom: 3px solid #f0b93a; }
+/* hung under the menu bar: star, carp and silk lanterns */
+[data-season] #nav::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 3.75rem; margin-top: 0; background: url(/season/themes/trung-thu-2027/garland.svg) 0 0 / 25rem 3.75rem repeat-x; pointer-events: none; }
+[data-season] #nav.down { transform: translateY(-200%); } /* the string must leave the screen with the bar */
 [data-season] #nav .menu > .title > a, [data-season] #nav .right .item, [data-season] #nav .toggle { color: #fff; }
 [data-season] #nav .menu > .item:not(.title) > a, [data-season] .index.wrap .btn { padding: 0 1.5rem 0 1.875rem; }
 /* a strip under each bamboo rod hides hairlines between frame slices at 125% and 150% scaling */

@@ -17,6 +17,9 @@
 }
 [data-season] #nav, [data-season] #nav.show { background: var(--s-nav); color: #fff; box-shadow: none; }
 [data-season] #nav::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: .875rem; margin-top: -1px; background: var(--s-nav); -webkit-mask: url(/season/themes/ha-bien-xanh/scallop.svg) 0 0 / 5rem .875rem repeat-x; mask: url(/season/themes/ha-bien-xanh/scallop.svg) 0 0 / 5rem .875rem repeat-x; pointer-events: none; }
+/* a rope of swallowtail flags, starfish and shells hangs from the scalloped edge */
+[data-season] #nav::before { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 2.875rem; margin-top: .625rem; background: url(/season/themes/ha-bien-xanh/garland.svg) 0 0 / 20rem 2.875rem repeat-x; pointer-events: none; }
+[data-season] #nav.down { transform: translateY(-200%); } /* the string must leave the screen with the bar */
 [data-season] .segments.posts > .item:nth-child(n) { border-radius: 1rem; padding: .75rem; }
 [data-season] .segments.posts > .item:nth-child(n) .cover { border-radius: .75rem .75rem 0 0; }
 [data-season] .segments.posts > .item:nth-child(n) .info { position: relative; padding: 1.25rem 1.25rem 1.25rem; }

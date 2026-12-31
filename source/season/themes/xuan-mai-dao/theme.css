@@ -11,8 +11,20 @@
   --cat-x: 24%; --cat-y: 36%;
 }
 :root[data-season]:not([data-theme="dark"]) { --primary-color: #b8325f; }
-[data-season] #waves { background-size: cover; }
+/* the branches lie over the hills in a box taller than the strip, at their own size, so nothing is cropped on wide screens */
+[data-season] #waves::before {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 15rem; pointer-events: none;
+  background: url(/season/themes/xuan-mai-dao/canh-dao.svg) left bottom .375rem / clamp(8.5rem, 21vw, 18.75rem) auto no-repeat, url(/season/themes/xuan-mai-dao/canh-mai.svg) right bottom 1.5rem / clamp(5.5rem, 20vw, 18rem) auto no-repeat;
+}
 [data-season] #nav, [data-season] #nav.show { background: var(--s-nav); box-shadow: 0 .25rem 1rem rgba(90, 40, 55, .15); border-bottom: 3px double #e0a526; }
+/* hung under the menu bar: lanterns, red envelopes, coins, Phúc and Lộc */
+[data-season] #nav::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 3.625rem; margin-top: 0; background: url(/season/themes/xuan-mai-dao/garland.svg) 0 0 / 22.5rem 3.625rem repeat-x; pointer-events: none; }
+[data-season] #nav.down { transform: translateY(-200%); } /* the string must leave the screen with the bar */
+/* the couplet: An Khang Thịnh Vượng, Vạn Sự Như Ý, on both sides of the title on pages without a cover photo of their own */
+@media (min-width: 768px) {
+  [data-season] #imgs:has(> ul)::after { content: ''; position: absolute; z-index: 2; inset: 4.25rem max(1.5rem, calc((100% - 72.5rem) / 2)) auto; height: min(22rem, 50vh - 5rem, 31vw); background: url(/season/themes/xuan-mai-dao/cau-doi-trai.svg) left top / auto 100% no-repeat, url(/season/themes/xuan-mai-dao/cau-doi-phai.svg) right top / auto 100% no-repeat; pointer-events: none; }
+  [data-theme="dark"][data-season] #imgs:has(> ul)::after { filter: brightness(.8); }
+}
 [data-season] .segments.posts > .item:nth-child(n) {
   box-shadow: none; --n: 1.3rem;
   background:
